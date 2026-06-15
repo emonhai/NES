@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google Docs</title>
-    <link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/documents/images/kix-favicon-2023q4.ico">
+    <title>NES</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/1200/nintendo-entertainment-system.jpg">
     <style>
         body {
             margin: 0;
@@ -63,12 +63,12 @@
     <div id="setup-container">
         <h1>Workspace Engine</h1>
         <p style="color: #5f6368; font-size: 14px; margin-bottom: 25px;">
-            Select a localized environment file (.sfc, .smc, .zip) to initialize the workspace player.
+            Select a localized environment file (.nes, .zip) to initialize the workspace player.
         </p>
         <label class="file-input-label" for="rom-file">
             Load Local File
         </label>
-        <input type="file" id="rom-file" accept=".sfc,.smc,.zip">
+        <input type="file" id="rom-file" accept=".nes, .zip">
     </div>
 
     <div id="emulator-inside">
@@ -76,14 +76,6 @@
     </div>
 
     <script>
-        // 1. Emergency Panic Switch Logic
-        // Pressing the tilde key (~) immediately replaces the window destination
-        document.addEventListener('keydown', function(event) {
-            if (event.key === '~') {
-                window.location.replace('https://classroom.google.com');
-            }
-        });
-
         // 2. Local File Loading Mechanics
         document.getElementById('rom-file').addEventListener('change', function(event) {
             const file = event.target.files[0];
@@ -101,7 +93,7 @@
                 
                 // Initialize EmulatorJS variables globally
                 window.EJS_player = '#game';
-                window.EJS_core = 'snes'; // Targets the Super Nintendo core engine
+                window.EJS_core = 'nes'; // Targets the NEScore engine
                 window.EJS_gameUrl = romDataUrl; // Passes the client-side data locally
                 
                 // Fetch the CDN deployment scripts for the structural engine
